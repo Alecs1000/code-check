@@ -13,13 +13,13 @@ jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Pull upstream files
         run: bash scripts/sync-upstream.sh
 
       # Opens (or updates) one PR only when something changed. Never merges.
-      - uses: peter-evans/create-pull-request@v7
+      - uses: peter-evans/create-pull-request@v8
         with:
           branch: sync/upstream
           delete-branch: true
