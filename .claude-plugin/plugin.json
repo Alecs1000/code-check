@@ -1,0 +1,6 @@
+{
+  "name": "code-check",
+  "description": "One /code-check command: ponytail (bugs, security, load, tests, lean) + thermo-nuclear (structure), optional pstack deep pass.",
+  "author": { "name": "Alecs1000" },
+  "license": "MIT"
+}

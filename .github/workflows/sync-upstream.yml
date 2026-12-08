@@ -1,0 +1,35 @@
+name: Sync upstream skills
+
+on:
+  schedule:
+    - cron: "0 6 * * 1" # Mondays 06:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pull upstream files
+        run: bash scripts/sync-upstream.sh
+
+      # Opens (or updates) one PR only when something changed. Never merges.
+      - uses: peter-evans/create-pull-request@v7
+        with:
+          branch: sync/upstream
+          delete-branch: true
+          commit-message: "Sync upstream skills"
+          title: "Sync upstream skills (ponytail, thermo, pstack)"
+          body: |
+            Weekly sync of the vendored upstream files. Upstream commits: `skills/code-check/vendor/SOURCES.txt`.
+
+            Before merging:
+            - Read the diff. These files are instructions Claude follows.
+            - `pstack/skills/interrogate` changed? Update the inline adversary brief in `skills/code-check/SKILL.md` (step 3a).
+            - `pstack/skills/blast-radius` changed? Check step numbers referenced in step 3b.
+            - `ponytail-review` output format changed? Check the Merge step.

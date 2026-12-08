@@ -1,0 +1,11 @@
+{
+  "name": "code-check",
+  "owner": { "name": "Alecs1000" },
+  "plugins": [
+    {
+      "name": "code-check",
+      "source": "./",
+      "description": "One /code-check command: ponytail + thermo-nuclear review, optional pstack deep pass."
+    }
+  ]
+}
