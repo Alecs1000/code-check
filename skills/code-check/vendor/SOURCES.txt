@@ -1,2 +1,2 @@
-DietrichGebert/ponytail ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10
-cursor/plugins ecaecf2a4bcdf75d2e0ebfcd3a20dcdbcb2320a8
+DietrichGebert/ponytail c01848810e995f356b91dfcf5d1d24fa8c5dda67
+cursor/plugins 7ec19946f5c1ff5b82155f0b52f60f3c57781abe
